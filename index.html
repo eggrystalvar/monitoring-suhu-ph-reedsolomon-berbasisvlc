@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monitoring Suhu, PH, dan Reed-Solomon Berbasis VLC</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <h1>MONITORING SUHU, PH, DAN STATUS TRANSMISI DENGAN REED-SOLOMON BERBASIS VISIBLE LIGHT COMMUNICATION</h1>
+    <p>Media Pembenihan Ikan Lele | Status Koneksi: <span id="conn-status" class="badge neutral">Menghubungkan...</span></p>
+  </header>
+
+  <main class="container">
+    <!-- BARIS 1: GAUGE SUHU, GAUGE PH, DAN KARTU STATUS -->
+    <section class="grid-top">
+      <!-- Gauge Suhu -->
+      <div class="card">
+        <h3>Suhu Air (°C)</h3>
+        <div class="gauge-wrapper">
+          <canvas id="gaugeSuhu"></canvas>
+          <div class="gauge-value" id="val-suhu">-- °C</div>
+        </div>
+      </div>
+
+      <!-- Gauge pH -->
+      <div class="card">
+        <h3>pH Air</h3>
+        <div class="gauge-wrapper">
+          <canvas id="gaugePh"></canvas>
+          <div class="gauge-value" id="val-ph">--</div>
+        </div>
+      </div>
+
+      <!-- Status Air & Reed-Solomon -->
+      <div class="card status-panel">
+        <div class="status-box">
+          <h3>Status Kualitas Air</h3>
+          <div id="status-air" class="status-indicator neutral">Menunggu Data...</div>
+          <small id="detail-air">Ideal: Suhu 25–30°C & pH 6.5–8.0</small>
+        </div>
+
+        <hr>
+
+        <div class="status-box">
+          <h3>Status Decoding Reed-Solomon</h3>
+          <div id="status-rs" class="status-indicator neutral">Menunggu Data...</div>
+          <p class="error-counter">Jumlah Error Dideteksi: <strong id="val-error">0</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BARIS 2: GRAFIK HISTORIS (CHART) -->
+    <section class="grid-charts">
+      <div class="card">
+        <h3>Grafik Suhu Air (°C)</h3>
+        <canvas id="chartSuhu"></canvas>
+      </div>
+
+      <div class="card">
+        <h3>Grafik pH Air</h3>
+        <canvas id="chartPh"></canvas>
+      </div>
+
+      <div class="card">
+        <h3>Grafik Jumlah Error Terdeteksi </h3>
+        <canvas id="chartError"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
